@@ -63,30 +63,40 @@
     </div>
     <div class="welcome-leaf" aria-hidden="true"><app-icon name="leaf" /></div>
   </section>
-  <div class="metric-grid">
-    <article class="metric">
-      <span class="metric-label">Reportes registrados<app-icon name="catalog" /></span
-      ><strong>{{ loaded() ? summary()['total'] : '—' }}</strong
-      ><small>{{
-        auth.user()?.rol === 'administrador' ? 'Total del sistema' : 'En tu espacio'
-      }}</small>
-    </article>
-    <article class="metric">
-      <span class="metric-label">Por revisar<app-icon name="shield" /></span
-      ><strong>{{ loaded() ? summary()['revision_pendiente'] : '—' }}</strong
-      ><small>Pendientes de decisión municipal</small>
-    </article>
-    <article class="metric">
-      <span class="metric-label">En proceso<app-icon name="truck" /></span
-      ><strong>{{ loaded() ? summary()['en_proceso'] : '—' }}</strong
-      ><small>Aprobados, con atención iniciada</small>
-    </article>
-    <article class="metric">
-      <span class="metric-label">Resueltos<app-icon name="check" /></span
-      ><strong>{{ loaded() ? summary()['resueltos'] : '—' }}</strong
-      ><small>Con validación municipal</small>
-    </article>
-  </div>
+  @if (auth.user()?.rol === 'administrador') {
+    <app-report-activity
+      [reports]="reports()"
+      [summary]="summary()"
+      [loading]="loading()"
+      [ready]="loaded()"
+      [updated]="updated()"
+    />
+  } @else {
+    <div class="metric-grid">
+      <article class="metric">
+        <span class="metric-label">Reportes registrados<app-icon name="catalog" /></span
+        ><strong>{{ loaded() ? summary()['total'] : '—' }}</strong
+        ><small>{{
+          auth.user()?.rol === 'administrador' ? 'Total del sistema' : 'En tu espacio'
+        }}</small>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Por revisar<app-icon name="shield" /></span
+        ><strong>{{ loaded() ? summary()['revision_pendiente'] : '—' }}</strong
+        ><small>Pendientes de decisión municipal</small>
+      </article>
+      <article class="metric">
+        <span class="metric-label">En proceso<app-icon name="truck" /></span
+        ><strong>{{ loaded() ? summary()['en_proceso'] : '—' }}</strong
+        ><small>Aprobados, con atención iniciada</small>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Resueltos<app-icon name="check" /></span
+        ><strong>{{ loaded() ? summary()['resueltos'] : '—' }}</strong
+        ><small>Con validación municipal</small>
+      </article>
+    </div>
+  }
   <section class="card shadow-sm">
     <div class="card-heading">
       <div>

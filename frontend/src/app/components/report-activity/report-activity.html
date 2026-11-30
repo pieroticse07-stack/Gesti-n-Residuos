@@ -1,0 +1,166 @@
+<section class="activity-section" aria-labelledby="activity-heading" [attr.aria-busy]="loading()">
+  <header class="activity-header">
+    <div>
+      <span class="section-label">RESUMEN GENERAL</span>
+      <h2 id="activity-heading">Actividad de reportes</h2>
+      <p>Cada indicador con su propia gráfica por fecha de registro.</p>
+    </div>
+    <div class="periods btn-group" role="group" aria-label="Período de las gráficas">
+      <button
+        type="button"
+        class="btn"
+        [class.active]="period() === 7"
+        [attr.aria-pressed]="period() === 7"
+        (click)="choosePeriod(7)"
+      >
+        7 días
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="period() === 30"
+        [attr.aria-pressed]="period() === 30"
+        (click)="choosePeriod(30)"
+      >
+        30 días
+      </button>
+    </div>
+  </header>
+  <div class="activity-grid">
+    @for (metric of metrics(); track metric.key) {
+      <article
+        class="stat"
+        [class]="'stat metric-' + metric.series"
+        [attr.aria-labelledby]="'metric-' + metric.key"
+      >
+        <header class="stat-header">
+          <h3 class="stat-label" [id]="'metric-' + metric.key">{{ metric.label }}</h3>
+          <span class="stat-icon" aria-hidden="true"><app-icon [name]="metric.icon" /></span>
+        </header>
+        <strong class="stat-total">{{ ready() ? summary()[metric.key] : '—' }}</strong>
+        <small class="stat-help">{{ metric.help }}</small>
+        @if (loading()) {
+          <div class="chart-message" role="status">Cargando gráfica…</div>
+        } @else if (!ready()) {
+          <div class="chart-message">No se pudo cargar. Usa Actualizar.</div>
+        } @else {
+          <p class="period-count">
+            <strong>{{ periodTotal(metric.series) }}</strong> en los últimos {{ period() }} días
+          </p>
+          <svg
+            viewBox="0 0 360 160"
+            role="group"
+            [attr.aria-label]="
+              metric.label + ' por fecha de registro. Explora las fechas con el teclado.'
+            "
+          >
+            @for (tick of ticks(metric.series); track tick.value) {
+              <line x1="32" x2="344" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid-line" />
+              <text x="22" [attr.y]="tick.y + 4" text-anchor="end" class="axis-label">
+                {{ tick.value }}
+              </text>
+            }
+            <path [attr.d]="area(metric.series)" class="chart-area" />
+            <path [attr.d]="line(metric.series)" class="series" />
+            @for (day of days(); track day.date; let index = $index) {
+              <g
+                tabindex="0"
+                [attr.aria-label]="dayDescription(day, metric.series)"
+                (focus)="selected.set({ series: metric.series, index: index })"
+                (mouseenter)="selected.set({ series: metric.series, index: index })"
+                (blur)="selected.set(null)"
+                (mouseleave)="selected.set(null)"
+              >
+                <title>{{ metric.label }} · {{ dayDescription(day, metric.series) }}</title>
+                <rect
+                  [attr.x]="x(index) - (period() === 7 ? 14 : 5)"
+                  y="18"
+                  [attr.width]="period() === 7 ? 28 : 10"
+                  height="112"
+                  class="hit-area"
+                />
+                @if (
+                  period() === 7 ||
+                  (selected()?.series === metric.series && selected()?.index === index)
+                ) {
+                  <circle
+                    [attr.cx]="x(index)"
+                    [attr.cy]="y(day[metric.series], metric.series)"
+                    r="3.5"
+                    class="dot"
+                  />
+                }
+                @if (selected()?.series === metric.series && selected()?.index === index) {
+                  <line
+                    [attr.x1]="x(index)"
+                    [attr.x2]="x(index)"
+                    y1="18"
+                    y2="122"
+                    class="cursor-line"
+                  />
+                }
+              </g>
+            }
+            @for (day of labels(); track day.date) {
+              <text
+                [attr.x]="x(day.index)"
+                y="150"
+                [attr.text-anchor]="
+                  day.index === 0 ? 'start' : day.index === period() - 1 ? 'end' : 'middle'
+                "
+                class="axis-label"
+              >
+                {{ day.label }}
+              </text>
+            }
+          </svg>
+          <p class="day-detail">{{ dayDescription(active(metric.series), metric.series) }}</p>
+          @if (periodTotal(metric.series) === 0) {
+            <p class="empty-chart">Sin reportes de este grupo en el período.</p>
+          }
+        }
+      </article>
+    }
+  </div>
+  <p class="chart-note">
+    Los números grandes son totales generales. Las gráficas agrupan por fecha de registro según la
+    revisión y el estado actuales, no por fecha de cambio de estado. Hora de Huancayo.
+  </p>
+  @if (limited()) {
+    <p class="chart-note">
+      Las gráficas incluyen los últimos 1 000 reportes disponibles en la lista.
+    </p>
+  }
+  @if (ready() && !loading()) {
+    <details class="data-details">
+      <summary>Ver datos de las gráficas</summary>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <caption class="visually-hidden">
+            Reportes por fecha de registro y situación actual
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Registrados</th>
+              <th scope="col">Por revisar</th>
+              <th scope="col">En proceso</th>
+              <th scope="col">Resueltos</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (day of days(); track day.date) {
+              <tr>
+                <th scope="row">{{ day.label }}</th>
+                <td>{{ day.total }}</td>
+                <td>{{ day.pending }}</td>
+                <td>{{ day.inProgress }}</td>
+                <td>{{ day.resolved }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  }
+</section>
