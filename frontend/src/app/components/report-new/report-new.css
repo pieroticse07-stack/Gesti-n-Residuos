@@ -1,0 +1,233 @@
+:host {
+  display: block;
+}
+
+.report-surface {
+  --report-ink: #294737;
+  --report-border: #d4e2d9;
+  --report-primary: #1c704e;
+  padding: clamp(24px, 4vw, 50px);
+  border: 1px solid #e4ece5;
+  border-radius: 36px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(22 61 44 / 5%);
+  color: var(--report-ink);
+}
+
+.report-surface > .row {
+  --bs-gutter-x: 36px;
+  --bs-gutter-y: 36px;
+}
+
+.report-section {
+  min-width: 0;
+}
+
+.report-required {
+  margin: 0 0 28px;
+}
+
+.section-title {
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: #233e30;
+}
+
+.section-symbol {
+  background: #eaf4ec;
+  color: var(--report-primary);
+  border-radius: 14px;
+}
+
+.form-stack {
+  gap: 24px;
+}
+
+.form-label {
+  margin-bottom: 0;
+  gap: 10px;
+  color: var(--report-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 60px;
+  padding: 16px 19px;
+  border: 1px solid var(--report-border);
+  border-radius: 16px;
+  background-color: #f7faf8;
+  color: #233e30;
+  font-size: 1rem;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.form-select {
+  padding-right: 42px;
+}
+
+.form-control::placeholder {
+  color: #5d7064;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--report-primary);
+  outline: 2px solid #237452;
+  outline-offset: 2px;
+  background-color: #fff;
+  box-shadow: none;
+}
+
+.form-control:disabled {
+  opacity: 0.65;
+}
+
+textarea.form-control {
+  line-height: 1.7;
+}
+
+.help,
+.section-title p,
+.checkbox-label {
+  color: #5d7064;
+}
+
+.form-stack > .help {
+  margin-top: -12px;
+}
+
+.photo-upload {
+  padding: 20px;
+  border: 1px dashed #a9c4b2;
+  border-radius: 18px;
+  background: #f8fbf7;
+}
+
+.photo-upload .help {
+  font-weight: 400;
+}
+
+.photo-upload input[type='file'] {
+  padding: 10px;
+  background-color: #f7faf8;
+}
+
+.photo-upload input[type='file']::file-selector-button {
+  margin: 0 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e6f0e7;
+  color: var(--report-ink);
+}
+
+.info-box {
+  border-color: #dce9dd;
+  border-radius: 16px;
+  background: #f0f6ed;
+  color: #42624a;
+}
+
+.search-address .button {
+  min-height: 60px;
+  padding-inline: 20px;
+  border-color: var(--report-border);
+  border-radius: 16px;
+  color: var(--report-ink);
+}
+
+.gps-button,
+.text-button {
+  color: var(--report-primary);
+}
+
+.checkbox-label {
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #dce9dd;
+  border-radius: 14px;
+  background: #f5f9f4;
+  cursor: pointer;
+}
+
+.checkbox-label .form-check-input {
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+}
+
+.form-footer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 30px;
+  padding: 0;
+  border: 0;
+}
+
+.form-footer .help {
+  margin: 0;
+}
+
+.report-submit {
+  width: 100%;
+  min-height: 68px;
+  gap: 12px;
+  border: 1px solid var(--report-primary);
+  border-radius: 16px;
+  background: var(--report-primary);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  box-shadow: 0 8px 16px rgb(28 112 78 / 15%);
+}
+
+.report-submit:hover:not(:disabled),
+.report-submit:active:not(:disabled) {
+  border-color: #14563b;
+  background: #14563b;
+  color: #fff;
+}
+
+.report-submit:focus-visible {
+  outline: 3px solid #237452;
+  outline-offset: 3px;
+}
+
+.report-submit:disabled {
+  border-color: var(--report-primary);
+  background: var(--report-primary);
+  opacity: 0.6;
+}
+
+.submit-arrow {
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+  .report-surface {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .photo-upload {
+    padding: 14px;
+  }
+
+  .search-address {
+    flex-wrap: wrap;
+  }
+
+  .search-address .form-control,
+  .search-address .button {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}

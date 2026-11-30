@@ -9,10 +9,15 @@
 @if (error()) {
   <div class="notice error alert alert-danger" role="alert">{{ error() }}</div>
 }
-<form [formRoot]="fields" class="report-form">
+<form
+  [formRoot]="fields"
+  class="report-form report-surface"
+  [attr.aria-busy]="fields().submitting()"
+>
+  <p class="help report-required">Los campos marcados con * son obligatorios.</p>
   <div class="row g-4">
     <div class="col-12 col-xl-6">
-      <section class="card padded shadow-sm h-100">
+      <section class="report-section h-100">
         <div class="section-title">
           <span class="section-symbol"><app-icon name="catalog" /></span>
           <div>
@@ -22,14 +27,16 @@
         </div>
         <div class="form-stack d-flex flex-column">
           <label class="form-label"
-            >Tipo de residuo<select class="form-select" [formField]="fields.idTipoResiduo">
+            ><span>Tipo de residuo <span aria-hidden="true">*</span></span
+            ><select class="form-select" [formField]="fields.idTipoResiduo">
               <option value="">Selecciona un tipo</option>
               @for (t of catalogs().tipos; track t['idTipoResiduo']) {
                 <option [value]="t['idTipoResiduo']">{{ t['nombreTipo'] }}</option>
               }
             </select></label
           ><label class="form-label"
-            >¿Qué está ocurriendo?<textarea
+            ><span>¿Qué está ocurriendo? <span aria-hidden="true">*</span></span
+            ><textarea
               class="form-control"
               [formField]="fields.descripcion"
               rows="6"
@@ -38,7 +45,8 @@
           ><small class="help"
             >Al menos 10 caracteres. No incluyas información personal de otras personas.</small
           ><label class="form-label"
-            >Dirección y referencia<textarea
+            ><span>Dirección y referencia <span aria-hidden="true">*</span></span
+            ><textarea
               class="form-control"
               [formField]="fields.direccionReferencia"
               rows="3"
@@ -99,7 +107,7 @@
       </section>
     </div>
     <div class="col-12 col-xl-6">
-      <section class="card padded shadow-sm h-100">
+      <section class="report-section h-100">
         <div class="section-title">
           <span class="section-symbol"><app-icon name="pin" /></span>
           <div>
@@ -121,7 +129,7 @@
             (click)="search()"
             [disabled]="searching()"
           >
-            Buscar
+            {{ searching() ? 'Buscando…' : 'Buscar' }}
           </button>
         </div>
         @if (results().length > 1) {
@@ -147,7 +155,8 @@
         }
         <div class="row g-3">
           <label class="form-label col-12 col-sm-6"
-            >Latitud<input
+            ><span>Latitud <span aria-hidden="true">*</span></span
+            ><input
               class="form-control"
               inputmode="decimal"
               [value]="model().latitud"
@@ -155,7 +164,8 @@
               placeholder="Ej. -12.0651000"
               required /></label
           ><label class="form-label col-12 col-sm-6"
-            >Longitud<input
+            ><span>Longitud <span aria-hidden="true">*</span></span
+            ><input
               class="form-control"
               inputmode="decimal"
               [value]="model().longitud"
@@ -179,10 +189,11 @@
     <p class="help">Tu reporte se registrará como pendiente de revisión.</p>
     <button
       type="submit"
-      class="button primary btn btn-primary"
+      class="button primary btn btn-primary report-submit"
       [disabled]="fields().submitting() || readingPhoto()"
     >
-      <app-icon name="plus" />{{ fields().submitting() ? 'Enviando…' : 'Enviar reporte' }}
+      {{ fields().submitting() ? 'Enviando…' : 'Enviar reporte' }}
+      <span class="submit-arrow" aria-hidden="true">→</span>
     </button>
   </div>
   @if (fields().invalid() && fields().touched()) {
