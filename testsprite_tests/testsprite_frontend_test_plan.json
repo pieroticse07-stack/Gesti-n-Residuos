@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "TC001",
+    "title": "Citizen creates a report with confirmed location",
+    "description": "A citizen can submit a waste report with required details and see the saved report detail afterward.",
+    "category": "Citizen report creation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /nuevo-reporte"
+      },
+      {
+        "type": "action",
+        "description": "Choose a waste type"
+      },
+      {
+        "type": "action",
+        "description": "Enter a description and address reference"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid coordinates"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the location"
+      },
+      {
+        "type": "action",
+        "description": "Submit the report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the saved report detail is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Citizen can create a waste report and open the saved detail view",
+    "description": "A logged-in citizen can submit a report with confirmed location and optional image, and then see the saved report detail page.",
+    "category": "Municipal review, priority, and assignment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /nuevo-reporte"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the report form with a valid waste type, description, and reference"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the location coordinates"
+      },
+      {
+        "type": "action",
+        "description": "Submit the waste report"
+      },
+      {
+        "type": "action",
+        "description": "Open the saved report detail"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new report detail is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the report shows a confirmed location"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Citizen logs in and reaches the dashboard",
+    "description": "A registered citizen can sign in and reach the role-based dashboard.",
+    "category": "Registration and login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the role-based dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Citizen can register and reach the protected dashboard",
+    "description": "A new citizen account can be created, logged in, and sent to the protected dashboard with the correct role-based access.",
+    "category": "Municipal review, priority, and assignment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /registro"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration form with valid citizen details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the protected dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Administrator can approve a report, set priority, and assign resources",
+    "description": "An administrator can validate a report in territory, approve it, assign priority, and assign an available crew and vehicle.",
+    "category": "Municipal review, priority, and assignment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Open a report detail"
+      },
+      {
+        "type": "action",
+        "description": "Validate the territory for the report"
+      },
+      {
+        "type": "action",
+        "description": "Approve the report"
+      },
+      {
+        "type": "action",
+        "description": "Set the priority level"
+      },
+      {
+        "type": "action",
+        "description": "Assign an available crew"
+      },
+      {
+        "type": "action",
+        "description": "Assign an available vehicle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the report enters the assigned workflow"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Citizen cannot open another citizen's report detail",
+    "description": "A citizen is denied access when trying to open a report that belongs to someone else.",
+    "category": "Report listing, map view, and privacy",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Open a report detail that belongs to another citizen"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access to the report is denied"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Citizen cannot open an unauthorized report image",
+    "description": "A citizen is denied access when trying to view a report image they are not allowed to see.",
+    "category": "Report listing, map view, and privacy",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Open a report image without authorization"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access to the image is denied"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Crew member can start, update, and finish an assigned intervention",
+    "description": "An assigned crew member can start work, add an observation, and finish the intervention while the report remains awaiting municipal validation.",
+    "category": "Crew intervention progress",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /atenciones"
+      },
+      {
+        "type": "action",
+        "description": "Open an assigned task"
+      },
+      {
+        "type": "action",
+        "description": "Start the intervention with a reason"
+      },
+      {
+        "type": "action",
+        "description": "Record an observation"
+      },
+      {
+        "type": "action",
+        "description": "Finish the intervention"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the task is marked as completed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the task is awaiting municipal validation"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Citizen registers a new account",
+    "description": "A new citizen can complete registration and create an account successfully.",
+    "category": "Registration and login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /registro"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the personal details required for registration"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the account email and password fields"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the registration details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new citizen account is created"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Logged-in user signs out successfully",
+    "description": "A signed-in user can end the session and lose access to protected areas.",
+    "category": "Registration and login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Sign out"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access to protected areas is removed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Administrator can reassign resources before work starts",
+    "description": "An administrator can replace an existing crew and vehicle assignment before intervention begins while preserving the prior assignment in history.",
+    "category": "Municipal review, priority, and assignment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Open a report detail with an existing assignment"
+      },
+      {
+        "type": "action",
+        "description": "Change the assigned crew"
+      },
+      {
+        "type": "action",
+        "description": "Change the assigned vehicle"
+      },
+      {
+        "type": "action",
+        "description": "Save the reassignment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the current assignment is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the assignment history is preserved"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Citizen cannot log in with invalid credentials",
+    "description": "The login form rejects invalid credentials and shows an authentication error.",
+    "category": "Registration and login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with an invalid email"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with an invalid password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an invalid credentials message is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Administrator can reject an out-of-scope report with a reason",
+    "description": "An administrator can reject a report, provide a reason, and leave it unavailable for cleanup assignment.",
+    "category": "Municipal review, priority, and assignment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Open a report detail"
+      },
+      {
+        "type": "action",
+        "description": "Mark the report as outside territory"
+      },
+      {
+        "type": "action",
+        "description": "Reject the report"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the rejection reason"
+      },
+      {
+        "type": "action",
+        "description": "Submit the rejection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the report remains unassigned"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a rejection outcome is shown"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Authorized user browses reports and opens a report detail",
+    "description": "An authorized user can filter reports, switch views, and open a report detail with its allowed timeline and actions.",
+    "category": "Report listing, map view, and privacy",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Apply a report filter"
+      },
+      {
+        "type": "action",
+        "description": "Switch between list and map views"
+      },
+      {
+        "type": "action",
+        "description": "Open a report detail"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the report timeline is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the allowed report actions are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Administrator can reopen a resolved report",
+    "description": "An administrator can reopen a resolved report with a reason and return it to active follow-up.",
+    "category": "Municipal review, priority, and assignment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /reportes"
+      },
+      {
+        "type": "action",
+        "description": "Open a resolved report"
+      },
+      {
+        "type": "action",
+        "description": "Choose to reopen the report"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the reopening reason"
+      },
+      {
+        "type": "action",
+        "description": "Submit the reopening"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the report returns to active follow-up"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Administrator can manage people records from the protected workspace",
+    "description": "An administrator can create a person record, update it, and see the saved changes in the people list.",
+    "category": "Administrative resources and accounts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /personas"
+      },
+      {
+        "type": "action",
+        "description": "Create a person record"
+      },
+      {
+        "type": "action",
+        "description": "Update the person details"
+      },
+      {
+        "type": "action",
+        "description": "Save the changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated person record is visible in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Administrator can link a crew-role account to a crew membership",
+    "description": "An administrator can open crew management, link an active crew-role account, and see the membership become active.",
+    "category": "Administrative resources and accounts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /cuadrillas"
+      },
+      {
+        "type": "action",
+        "description": "Open crew management"
+      },
+      {
+        "type": "action",
+        "description": "View the empty membership state"
+      },
+      {
+        "type": "action",
+        "description": "Link an active crew-role account to the crew"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the crew membership becomes active"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC018",
+    "title": "Administrator can provision a staff account with a role",
+    "description": "An administrator can create a staff account, assign a role, and make it available for operational use.",
+    "category": "Administrative resources and accounts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /cuentas"
+      },
+      {
+        "type": "action",
+        "description": "Create a staff account"
+      },
+      {
+        "type": "action",
+        "description": "Assign a role through administration"
+      },
+      {
+        "type": "action",
+        "description": "Save the account"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new account is available for operational use"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC019",
+    "title": "Citizen cannot submit a report without confirming the location",
+    "description": "A report stays blocked when coordinates are entered but location confirmation is missing.",
+    "category": "Citizen report creation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /nuevo-reporte"
+      },
+      {
+        "type": "action",
+        "description": "Choose a waste type"
+      },
+      {
+        "type": "action",
+        "description": "Enter a description and address reference"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid coordinates"
+      },
+      {
+        "type": "action",
+        "description": "Leave the location unconfirmed"
+      },
+      {
+        "type": "action",
+        "description": "Submit the report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify submission is prevented by a location validation error"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Crew member can add an observation before starting work without changing state",
+    "description": "An assigned crew member can record an observation before starting the intervention and the task stays in its current state until work begins.",
+    "category": "Crew intervention progress",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /atenciones"
+      },
+      {
+        "type": "action",
+        "description": "Open an assigned task that has not started"
+      },
+      {
+        "type": "action",
+        "description": "Record an observation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the task remains in its current state"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "Administrator can create a vehicle and see its availability updated",
+    "description": "An administrator can add or edit a vehicle and mark it unavailable only when it has no open task, with the updated availability reflected in the list.",
+    "category": "Administrative resources and accounts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /vehiculos"
+      },
+      {
+        "type": "action",
+        "description": "Create or edit a vehicle"
+      },
+      {
+        "type": "action",
+        "description": "Mark the vehicle unavailable"
+      },
+      {
+        "type": "action",
+        "description": "Save the vehicle changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated vehicle availability is shown"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "Administrator can view period-based indicators",
+    "description": "An administrator can select a reporting period and see the operational metrics update for that period.",
+    "category": "Administrative resources and accounts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /indicadores"
+      },
+      {
+        "type": "action",
+        "description": "Select a reporting period"
+      },
+      {
+        "type": "action",
+        "description": "View the metrics for the selected period"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the period-based dashboard updates"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC023",
+    "title": "Confirm manual coordinates when the map is unavailable",
+    "description": "A citizen can enter coordinates manually, confirm the location, and keep the registration flow usable without map support.",
+    "category": "External lookup fallbacks",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /registro"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration form with valid personal details"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid manual coordinates"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the location"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the confirmed location is accepted"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the registration completes successfully"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC024",
+    "title": "Citizen can remove an attached photo before submitting a report",
+    "description": "A citizen can add a photo, remove it, and submit a report that is saved without an image.",
+    "category": "Citizen report creation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /nuevo-reporte"
+      },
+      {
+        "type": "action",
+        "description": "Choose a waste type"
+      },
+      {
+        "type": "action",
+        "description": "Enter a description and address reference"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid coordinates"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the location"
+      },
+      {
+        "type": "action",
+        "description": "Add a photo"
+      },
+      {
+        "type": "action",
+        "description": "Remove the photo before submission"
+      },
+      {
+        "type": "action",
+        "description": "Submit the report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the saved report detail is displayed without an image"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC025",
+    "title": "Administrator can update catalog options while workflow states stay fixed",
+    "description": "An administrator can create or update waste catalog data and see that the workflow states remain unchanged.",
+    "category": "Administrative resources and accounts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ingresar"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /catalogos"
+      },
+      {
+        "type": "action",
+        "description": "Create or update waste types and priorities"
+      },
+      {
+        "type": "action",
+        "description": "Save the catalog changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the active catalog options are available"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the workflow states remain unchanged"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC026",
+    "title": "Continue registration after optional DNI lookup is unavailable",
+    "description": "A citizen can request DNI lookup, see the unavailable-provider message, and keep completing the registration manually without losing entered data.",
+    "category": "External lookup fallbacks",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /registro"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration form with valid personal details"
+      },
+      {
+        "type": "action",
+        "description": "Request optional DNI lookup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an unavailable-provider message is visible"
+      },
+      {
+        "type": "action",
+        "description": "Continue filling in the remaining registration fields manually"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the registration completes successfully"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC027",
+    "title": "Continue registration after optional geocoding is unavailable",
+    "description": "A citizen can request geocoding support, see the unavailable-provider message, and finish entering the address and location manually.",
+    "category": "External lookup fallbacks",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /registro"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration form with valid personal details"
+      },
+      {
+        "type": "action",
+        "description": "Request geocoding support"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an unavailable-provider message is visible"
+      },
+      {
+        "type": "action",
+        "description": "Enter the address and location details manually"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the registration completes successfully"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC028",
+    "title": "Reject invalid DNI length during registration",
+    "description": "A citizen can see a local validation error for an invalid DNI length and then continue with a corrected value.",
+    "category": "External lookup fallbacks",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /registro"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the DNI field with an invalid length value"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to continue the registration flow"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a DNI validation error is visible"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the DNI field with a valid value"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to continue the registration flow"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the form accepts the corrected DNI and continues"
+      }
+    ],
+    "priority": "Low"
+  }
+]

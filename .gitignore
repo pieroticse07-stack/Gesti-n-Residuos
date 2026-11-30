@@ -3,6 +3,12 @@
 .env.*
 !.env.example
 
+# Configuración local de Codex MCP con rutas propias de esta laptop.
+/.codex/config.toml
+
+# Configuración, credenciales y registros temporales del ejecutor TestSprite.
+/testsprite_tests/tmp/
+
 # Respaldo local de los repositorios anteriores
 /.git-backups/
 
@@ -18,3 +24,5 @@ __pycache__/
 .uv-cache/
 coverage/
 .coverage
+testsprite_tests/tmp/
+testsprite_tests/tmp/config.json
