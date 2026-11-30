@@ -10,6 +10,7 @@ import { Icon } from '../shared/icon';
   selector: 'app-report-new',
   imports: [FormField, FormRoot, RouterLink, LocationMap, Icon],
   templateUrl: './report-new.html',
+  styleUrl: './report-new.css',
 })
 export class ReportNew {
   private api = inject(Api);
