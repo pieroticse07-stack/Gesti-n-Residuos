@@ -3,8 +3,8 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from backend.main import create_app
-from backend.apis.workflow import get_workflow_repository
-from backend.repositories.workflow_repository import WorkflowRepository
+from backend.apis.workflow import get_workflow_service
+from backend.services.workflow_service import WorkflowService
 from backend.services.auth import current_user, password_hash, password_valid, RateLimiter
 
 CITIZEN={'idUsuario':10,'idPersona':10,'rol':'ciudadano','nombres':'Prueba','apellidos':'Ciudadana','correo':'ciudadano@example.test'}
@@ -12,16 +12,16 @@ CITIZEN={'idUsuario':10,'idPersona':10,'rol':'ciudadano','nombres':'Prueba','ape
 
 @pytest.fixture
 def workflow():
-    app=create_app();repository=Mock(spec=WorkflowRepository)
-    app.dependency_overrides[get_workflow_repository]=lambda:repository
-    with TestClient(app) as client:yield app,client,repository
+    app=create_app();service=Mock(spec=WorkflowService)
+    app.dependency_overrides[get_workflow_service]=lambda:service
+    with TestClient(app) as client:yield app,client,service
 
 
 def test_private_routes_require_login(workflow):
-    _,client,repo=workflow
+    _,client,service=workflow
     for path in ['/api/reportes','/api/cuentas','/api/personas','/api/recursos','/api/catalogos','/api/atenciones','/api/indicadores']:
         assert client.get(path).status_code==401
-    repo.reports.assert_not_called()
+    service.reports.assert_not_called()
 
 
 @pytest.mark.parametrize('path,payload',[
@@ -33,9 +33,9 @@ def test_private_routes_require_login(workflow):
 ('/api/atenciones/1/iniciar',{'motivo':'Inicio de intervención'}),
 ])
 def test_citizen_cannot_perform_municipal_actions(workflow,path,payload):
-    app,client,repo=workflow;app.dependency_overrides[current_user]=lambda:CITIZEN
+    app,client,service=workflow;app.dependency_overrides[current_user]=lambda:CITIZEN
     assert client.post(path,json=payload).status_code==403
-    assert not repo.mock_calls
+    assert not service.mock_calls
 
 
 def test_registration_cannot_choose_role(workflow):
@@ -45,19 +45,19 @@ def test_registration_cannot_choose_role(workflow):
 
 
 @pytest.mark.parametrize('change',[{'latitud':91},{'longitud':-181},{'idTipoResiduo':0},{'descripcion':'a'},{'direccionReferencia':'x'}])
-def test_invalid_report_rejected_before_repository(workflow,change):
-    app,client,repo=workflow;app.dependency_overrides[current_user]=lambda:CITIZEN
+def test_invalid_report_rejected_before_service(workflow,change):
+    app,client,service=workflow;app.dependency_overrides[current_user]=lambda:CITIZEN
     report={'idTipoResiduo':1,'descripcion':'Acumulación de residuos','direccionReferencia':'Referencia de prueba','latitud':-12.06,'longitud':-75.2}
     assert client.post('/api/reportes',json={**report,**change}).status_code==422
-    repo.create_report.assert_not_called()
+    service.create_report.assert_not_called()
 
 
 def test_valid_report_uses_authenticated_owner(workflow):
-    app,client,repo=workflow;app.dependency_overrides[current_user]=lambda:CITIZEN
-    repo.create_report.return_value={'idReporte':1,'revision':'pendiente'}
+    app,client,service=workflow;app.dependency_overrides[current_user]=lambda:CITIZEN
+    service.create_report.return_value={'idReporte':1,'revision':'pendiente'}
     data={'idTipoResiduo':1,'descripcion':'Acumulación de residuos','direccionReferencia':'Referencia de prueba','latitud':-12.06,'longitud':-75.2}
     assert client.post('/api/reportes',json=data).status_code==201
-    assert repo.create_report.call_args.args[1]['idUsuario']==10
+    assert service.create_report.call_args.args[1]['idUsuario']==10
     assert client.post('/api/reportes',json={**data,'idUsuarioReportante':22}).status_code==422
 
 
