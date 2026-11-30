@@ -1,4 +1,4 @@
-"""Prueba optativa real. Requiere un proyecto de pruebas con Persona creada."""
+"""Prueba optativa real. Requiere Persona y obtener_persona (uv run init-db)."""
 
 import os
 import secrets

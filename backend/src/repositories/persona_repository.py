@@ -13,8 +13,7 @@ class PersonaRepository:
     def get(self, persona_id: int) -> dict | None:
         with connection() as conn:
             return conn.execute(
-                'SELECT "idPersona", nombres, apellidos, dni, telefono '
-                'FROM public."Persona" WHERE "idPersona" = %s', (persona_id,)
+                'SELECT * FROM public.obtener_persona(%s::bigint)', (persona_id,)
             ).fetchone()
 
     def create(self, data: PersonaBase) -> dict:

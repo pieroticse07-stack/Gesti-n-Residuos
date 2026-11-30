@@ -279,6 +279,27 @@ Referencias: [eventos de Actions](https://docs.github.com/en/actions/reference/w
 
 ## Pruebas
 
+### Función SQL para consultar Persona
+
+`src/migrations/005_obtener_persona.sql` define `public.obtener_persona(bigint)`.
+`PersonaRepository.get` la invoca con un parámetro; conserva las mismas columnas
+y devuelve `None` si no existe la persona, por lo que la API mantiene su 404.
+El resto de operaciones mantiene sus consultas actuales.
+
+Antes de desplegar este cambio en otra base existente, aplicar únicamente la
+función desde `backend/`, con su `DATABASE_URL` configurada:
+
+```powershell
+uv run python -m backend.init_db --persona-function
+```
+
+También se puede ejecutar el archivo SQL en el editor de Supabase. La migración
+es explícita y no se ejecuta al arrancar Render. La función es de solo lectura,
+usa los permisos del invocador y no concede acceso a `anon` ni `authenticated`.
+La conexión privada del backend debe ser propietaria de la función o disponer
+de `EXECUTE` y de lectura sobre Persona. En una instalación nueva, `uv run init-db`
+prepara tanto la tabla Persona como esta función.
+
 ### Separación de responsabilidades
 
 El flujo municipal usa `apis/workflow.py` → `services/workflow_service.py` →
