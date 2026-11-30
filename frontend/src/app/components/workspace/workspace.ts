@@ -7,6 +7,7 @@ import { Catalogs, Report, Row } from '../../interfaces/platform';
 import { Icon } from '../shared/icon';
 import { LocationMap } from '../shared/location-map';
 import { DialogFocus } from '../shared/dialog-focus';
+import { ReportActivity } from '../report-activity/report-activity';
 
 interface EditorField {
   key: string;
@@ -18,7 +19,7 @@ interface EditorField {
 }
 @Component({
   selector: 'app-workspace',
-  imports: [RouterLink, DatePipe, DecimalPipe, Icon, LocationMap, DialogFocus],
+  imports: [RouterLink, DatePipe, DecimalPipe, Icon, LocationMap, DialogFocus, ReportActivity],
   templateUrl: './workspace.html',
 })
 export class Workspace {

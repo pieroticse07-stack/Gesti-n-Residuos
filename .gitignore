@@ -18,3 +18,4 @@ __pycache__/
 .uv-cache/
 coverage/
 .coverage
+testsprite_tests/tmp/mcp.log
