@@ -18,7 +18,7 @@ def test_real_citizen_review_resources_and_resolution(monkeypatch):
             @contextmanager
             def isolated_connection():
                 with conn.transaction():yield conn
-            for module in ['backend.services.auth','backend.repositories.workflow_repository','backend.repositories.persona_repository','backend.main']:
+            for module in ['backend.repositories.auth_repository','backend.repositories.workflow_repository','backend.repositories.persona_repository','backend.main']:
                 monkeypatch.setattr(module+'.connection',isolated_connection)
             auth.limiter.entries.clear()
             with TestClient(create_app(),headers={'Origin':'http://localhost:4200'}) as client:

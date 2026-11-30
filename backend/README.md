@@ -279,6 +279,25 @@ Referencias: [eventos de Actions](https://docs.github.com/en/actions/reference/w
 
 ## Pruebas
 
+### Separación de responsabilidades
+
+El flujo municipal usa `apis/workflow.py` → `services/workflow_service.py` →
+`repositories/workflow_repository.py` → PostgreSQL de Supabase.
+
+- Las API reciben los esquemas, verifican el acceso a las rutas y devuelven las respuestas HTTP.
+- `WorkflowService` valida las reglas de reportes, revisiones, asignaciones, recursos y cuentas.
+- `services/auth.py` conserva el hash y la comprobación de contraseñas, los permisos
+  y la coordinación de registro, login y sesiones. Su SQL está en `repositories/auth_repository.py`.
+- Los repositorios ejecutan consultas parametrizadas; `database.py` abre la conexión
+  y confirma o revierte la transacción. Los servicios comparten esa misma conexión
+  entre cada cambio y su historial: no se confirman escrituras por separado.
+- Persona mantiene su servicio y repositorio propios. No es necesario crear un
+  archivo por cada tabla: un repositorio puede gestionar varias tablas relacionadas.
+
+Esta reorganización no necesita migraciones, cambios de credenciales ni cambios en
+el frontend. Las pruebas normales usan datos simulados; las pruebas reales siguen
+siendo optativas.
+
 ```powershell
 uv run pytest -q
 ```
